@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b2d">
+<title>Chatter — Messages</title><link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="js/config.js"></script><script defer src="js/app.js"></script>
+</head><body class="app-page">
+<div class="app-shell">
+  <aside class="sidebar">
+    <header class="side-header"><a class="brand" href="app.html"><span class="brand-mark small">C</span>Chatter</a><button id="profile-open" class="icon-btn" title="Edit profile">⚙</button></header>
+    <div class="me-card"><img id="my-avatar" class="avatar" src="assets/avatar.svg" alt="Your profile"><div class="me-info"><strong id="my-name">Loading…</strong><span id="my-handle" class="muted"></span></div><button id="logout-btn" class="text-btn">Log out</button></div>
+    <div class="search-wrap"><span>⌕</span><input id="user-search" type="search" placeholder="Search people..." autocomplete="off"></div>
+    <div class="list-heading"><span>YOUR CONVERSATIONS</span><span id="people-count"></span></div>
+    <div id="conversation-list" class="conversation-list"><div class="empty-small">Loading conversations…</div></div>
+    <div class="sidebar-footer">Your space to stay connected.</div>
+  </aside>
+  <main class="chat-area">
+    <section id="welcome-state" class="welcome-state"><div class="welcome-icon">✉</div><h1>Your conversations, together.</h1><p>Choose someone from the list or search for a user to start chatting.</p></section>
+    <section id="chat-view" class="chat-view hidden">
+      <header class="chat-header"><img id="peer-avatar" class="avatar" src="assets/avatar.svg" alt=""><div class="peer-info"><strong id="peer-name"></strong><span id="peer-status" class="muted">Offline</span></div><button id="chat-back" class="icon-btn mobile-only" aria-label="Back to conversations">←</button></header>
+      <div id="messages" class="messages"><div class="empty-small">Loading messages…</div></div>
+      <form id="message-form" class="message-composer"><input id="message-input" maxlength="4000" autocomplete="off" placeholder="Write a message…" aria-label="Message" required><button class="send-btn" type="submit" aria-label="Send message">➤</button></form>
+    </section>
+  </main>
+</div>
+<div id="profile-modal" class="modal hidden"><div class="modal-card"><button class="modal-close" data-close="profile-modal">×</button><h2>Your profile</h2><form id="profile-form"><label>Display name<input id="profile-name" maxlength="50" required></label><label>About you<input id="profile-status" maxlength="120" placeholder="Hey there! I'm using Chatter."></label><label>Profile picture<input id="profile-photo" type="file" accept="image/png,image/jpeg,image/webp"></label><img id="profile-preview" class="profile-preview" src="assets/avatar.svg" alt="Profile preview"><button class="primary-btn" type="submit">Save profile</button><p id="profile-message" class="form-message"></p></form></div></div>
+<div id="toast" class="toast" role="status"></div>
+</body></html>

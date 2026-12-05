@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b2d"><title>Welcome — Chatter</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/config.js"></script><script defer src="js/auth.js"></script>
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-brand"><div class="brand-mark">C</div><h1>Chatter</h1><p>Good conversations make every day better.</p><div class="brand-bubbles"><span>Hey! 👋</span><span>How are you?</span><span>Let's talk ✨</span></div></section>
+    <section class="auth-panel">
+      <div class="auth-tabs"><button class="tab active" data-tab="login">Log in</button><button class="tab" data-tab="register">Create account</button></div>
+      <form id="login-form" class="auth-form">
+        <h2>Welcome back</h2><p class="muted">Log in to continue your conversations.</p>
+        <label>Username or email<input id="login-identity" autocomplete="username" required placeholder="Your username or email"></label>
+        <label>Password<input id="login-password" type="password" autocomplete="current-password" required placeholder="Your password"></label>
+        <button class="primary-btn" type="submit">Log in</button><p id="login-error" class="form-message" role="alert"></p>
+      </form>
+      <form id="register-form" class="auth-form hidden">
+        <h2>Create your account</h2><p class="muted">Join Chatter and start connecting.</p>
+        <label>Username<input id="register-username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]+" autocomplete="username" required placeholder="e.g. abay_123"><small>3–24 letters, numbers or underscores.</small></label>
+        <label>Email address<input id="register-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="register-password" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"></label>
+        <button class="primary-btn" type="submit">Create account</button><p id="register-error" class="form-message" role="alert"></p>
+      </form>
+      <p class="auth-foot">Private conversations. Simple connection.</p>
+    </section>
+  </main>
+  <script>document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.getElementById('login-form').classList.toggle('hidden',b.dataset.tab!=='login');document.getElementById('register-form').classList.toggle('hidden',b.dataset.tab!=='register')}));</script>
+</body></html>
