@@ -1,10 +1,31 @@
-// 1. Create a Supabase project, then paste your Project URL and publishable/anon key below.
-// Never put your service_role key in browser JavaScript.
-window.SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
-window.SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
-window.supabaseClient = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-});
+
+ // Supabase Configuration
+
+window.SUPABASE_URL = "https://zhffxmjirswydezlrxsq.supabase.co";
+
+window.SUPABASE_ANON_KEY = "sb_publishable_KWxwWAx69QFcGxBEOwTb8A_bqDUVYOy";
+
+// Initialize Supabase
+window.supabaseClient = window.supabase.createClient(
+    window.SUPABASE_URL,
+    window.SUPABASE_ANON_KEY,
+    {
+        auth: {
+            persistSession: true,
+            autoRefreshToken: true,
+            detectSessionInUrl: true
+        }
+    }
+);
+
+// Check configuration
 window.isSupabaseConfigured = () =>
-  !window.SUPABASE_URL.includes("YOUR_PROJECT_ID") &&
-  !window.SUPABASE_ANON_KEY.includes("YOUR_SUPABASE");
+    Boolean(
+        window.SUPABASE_URL &&
+        window.SUPABASE_URL.startsWith("https://") &&
+        window.SUPABASE_ANON_KEY &&
+        (window.SUPABASE_ANON_KEY.startsWith("sb_publishable_") ||
+         window.SUPABASE_ANON_KEY.startsWith("eyJ"))
+    );
+
+console.log("Supabase configuration loaded!");
